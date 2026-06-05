@@ -11,6 +11,17 @@ export const test = base.extend({
     
     await use(credentials);
   },
+
+  dataManagerCredentials: async ({}, use) => {
+    // Get data manager credentials from environment variables
+    const credentials = {
+      username: process.env.DATA_MANAGER_USERNAME || 'anurag_gupta',
+      orgId: process.env.DATA_MANAGER_ORG_ID || '6a22ad8c48eb4cf2c60bb6e2',
+      password: process.env.DATA_MANAGER_PASSWORD || 'Anurag_gupta0',
+    };
+    
+    await use(credentials);
+  },
 });
 
 export { expect } from '@playwright/test';
